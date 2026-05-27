@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Miền Trung – Tây Nguyên 26/05/2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1117;color:#e2e8f0;padding:14px;font-family:'Segoe UI',system-ui,sans-serif}
+.up{color:#34d399}.dn{color:#f87171}.warn{color:#fbbf24}
+.hdr{border-radius:12px;padding:12px 15px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ht{font-size:14px;font-weight:600;color:#fff}.hs{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
+.bds{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.bdg{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:500}
+.icb{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;cursor:pointer;transition:all .15s;color:#fff;flex-shrink:0;position:relative;z-index:5}
+.icb:hover{background:rgba(255,255,255,.22)}.icb.ok{background:rgba(34,197,94,.25);border-color:#22c55e;color:#86efac}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kc{background:#1a1d2e;border-radius:10px;padding:11px 12px;border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden}
+.ab{position:absolute;bottom:0;left:0;right:0;height:2px}
+.ki{font-size:15px;margin-bottom:4px}.kl{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.kv{font-size:19px;font-weight:600;color:#e2e8f0;line-height:1}.ks{font-size:10px;margin-top:4px}
+.cc{background:#1a1d2e;border-radius:10px;padding:11px 12px;border:1px solid rgba(255,255,255,.07)}
+.ct{font-size:10px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ch{width:100%;height:150px}
+.br{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.brk{font-size:10px;color:#475569;min-width:13px;text-align:center}
+.brn{font-size:10px;color:#e2e8f0;min-width:33px}
+.brt{font-size:8px;background:rgba(56,189,248,.18);color:#7dd3fc;padding:0 3px;border-radius:3px;margin-left:1px}
+.brw{flex:1;height:5px;background:rgba(255,255,255,.04);border-radius:3px;overflow:hidden}
+.brf{height:5px;border-radius:3px}
+.brv{font-size:10px;font-weight:500;min-width:36px;text-align:right}
+.brs{font-size:10px;min-width:32px;text-align:right;color:#64748b}
+.brg{font-size:10px;min-width:40px;text-align:right}
+.mc{background:#1a1d2e;border-radius:10px;padding:11px 12px;border:1px solid rgba(255,255,255,.07)}
+.mt{font-size:10px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ti{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}.ti:last-child{border-bottom:none}
+.tn{font-size:11px;color:#94a3b8}.tv{font-size:11px;font-weight:500}
+.dv{display:flex;align-items:center;gap:8px;margin:13px 0 11px}
+.dl{flex:1;height:1px;background:rgba(255,255,255,.08)}
+.dlb{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#475569}
+.rc{border-radius:12px;overflow:hidden}
+.rh{padding:11px 15px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rt{color:#fff;font-size:13px;font-weight:600}.rm{display:flex;align-items:center;gap:7px}
+.rd{color:rgba(255,255,255,.7);font-size:10px;background:rgba(255,255,255,.12);padding:2px 8px;border-radius:20px}
+.rb{padding:12px 14px}
+.kr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.rk{background:#0f1117;border-radius:8px;padding:8px 10px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.rl{font-size:10px;color:#64748b;margin-bottom:2px}.rv2{font-size:16px;font-weight:600;color:#e2e8f0}.rs{font-size:10px;margin-top:2px}
+.sec{margin-bottom:10px}.sec:last-child{margin-bottom:0}
+.st{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#64748b;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.krow{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.kd{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.kn{font-size:12px;flex:1;color:#94a3b8}.kv2{font-size:12px;font-weight:500;color:#e2e8f0}
+.kg2{font-size:11px;margin-left:5px;font-weight:500}.kno{font-size:10px;color:#64748b;margin-left:3px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ci{background:#0f1117;border-radius:7px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,.07)}
+.cn{font-size:11px;font-weight:500;color:#94a3b8}.cv{font-size:11px;font-weight:500}
+.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%) translateY(14px);background:#064e3b;color:#6ee7b7;border:1px solid #22c55e;padding:6px 16px;border-radius:20px;font-size:11px;opacity:0;transition:all .25s;pointer-events:none;z-index:9999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style></head><body>
+
+<div id="DB">
+<div class="hdr" style="background:#064e3b;border:1px solid rgba(16,185,129,.3)">
+  <div><div class="ht">📊 Miền Trung – Tây Nguyên (3 KV)</div><div class="hs">Tích luỹ 01/05 · Số liệu đến hết 25/05/2026</div></div>
+  <div class="bds">
+    <span class="bdg" style="background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)">✅ TN-MT 144,3%</span>
+    <span class="bdg" style="background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)">✅ DNG 107,9%</span>
+    <span class="bdg" style="background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)">✅ KHA 132,8%</span>
+    <button class="icb" id="B1" onclick="doImg('DB','db_mttn.png','B1')" title="Copy dashboard">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="g4">
+  <div class="kc"><div class="ab" style="background:#10b981"></div><div class="ki">📦</div><div class="kl">Tổng PTTB (3 KV)</div><div class="kv">9.430</div><div class="ks up">↑ 48% cùng kỳ</div></div>
+  <div class="kc"><div class="ab" style="background:#10b981"></div><div class="ki">📡</div><div class="kl">IBB (3 KV)</div><div class="kv" style="color:#6ee7b7">8.137</div><div class="ks up">↑ 58%</div></div>
+  <div class="kc"><div class="ab" style="background:#0891b2"></div><div class="ki">🤝</div><div class="kl">NON-IBB</div><div class="kv" style="color:#93c5fd">967</div><div class="ks up">↑ 40%</div></div>
+  <div class="kc"><div class="ab" style="background:#f59e0b"></div><div class="ki">🛒</div><div class="kl">ECOM</div><div class="kv warn">280</div><div class="ks up">↑ 5% · 3%</div></div>
+</div>
+<div class="g2">
+  <div class="cc"><div class="ct">3 KV – PTTB T5 vs cùng kỳ T4</div><div class="ch"><canvas id="C1"></canvas></div></div>
+  <div class="cc"><div class="ct">Cơ cấu kênh (3 KV)</div><div class="ch"><canvas id="C2"></canvas></div></div>
+</div>
+<div class="g2">
+  <div class="cc"><div class="ct">% HTKH & Số bán</div><div id="H1"></div></div>
+  <div class="cc"><div class="ct">PTTB & Tăng trưởng</div><div id="P1"></div></div>
+</div>
+<div class="g3">
+  <div class="mc"><div class="mt">🏆 PTTB cao nhất</div>
+    <div class="ti"><span class="tn">🥇 DNG</span><span class="tv warn">1.554</span></div>
+    <div class="ti"><span class="tn">🥈 KHA</span><span class="tv" style="color:#94a3b8">1.527</span></div>
+    <div class="ti"><span class="tn">🥉 BDH</span><span class="tv" style="color:#cd7c2f">1.222</span></div>
+    <div class="ti"><span class="tn">　HUE</span><span class="tv">1.102</span></div>
+    <div class="ti"><span class="tn">　GLI</span><span class="tv">901</span></div>
+  </div>
+  <div class="mc"><div class="mt">📌 HTKH tốt nhất</div>
+    <div class="ti"><span class="tn">🥇 QTI</span><span class="tv up">240%</span></div>
+    <div class="ti"><span class="tn">🥈 KTM</span><span class="tv up">195%</span></div>
+    <div class="ti"><span class="tn">🥉 QNM</span><span class="tv up">172%</span></div>
+    <div class="ti"><span class="tn">　QBH</span><span class="tv up">168%</span></div>
+    <div class="ti"><span class="tn">　BDH</span><span class="tv up">161%</span></div>
+  </div>
+  <div class="mc"><div class="mt">🚀 Tăng trưởng</div>
+    <div class="ti"><span class="tn">🥇 QTI</span><span class="tv" style="color:#818cf8">+113%</span></div>
+    <div class="ti"><span class="tn">🥈 QNM</span><span class="tv" style="color:#818cf8">+103%</span></div>
+    <div class="ti"><span class="tn">🥉 KTM</span><span class="tv" style="color:#818cf8">+76%</span></div>
+  </div>
+</div>
+</div>
+
+<div class="toast" id="T0">OK</div>
+
+<script>
+var ff='"Segoe UI",system-ui,sans-serif',gc='rgba(255,255,255,.04)',tc='#64748b';
+var IIMG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+new Chart(document.getElementById('C1'),{type:'bar',data:{labels:['TN-MT','DNG','KHA'],datasets:[{label:'T5',data:[6349,1554,1527],backgroundColor:['#10b981','#34d399','#6ee7b7'],borderRadius:4},{label:'CK',data:[4172,994,1197],backgroundColor:['#10b98133','#34d39933','#6ee7b733'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:tc,font:{size:9},boxWidth:10}}},scales:{x:{ticks:{color:tc,font:{size:8}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9}},grid:{color:gc}}}}}); 
+new Chart(document.getElementById('C2'),{type:'doughnut',data:{labels:['IBB','NON-IBB','ECOM'],datasets:[{data:[8137,967,326],backgroundColor:['#10b981','#0891b2','#f59e0b'],borderWidth:0,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:tc,font:{size:10},padding:8,boxWidth:10}}}}});
+var kvs=[{n:'TN-MT',pttb:6349,htkh:144.3,grow:52,color:'#10b981'},{n:'DNG',pttb:1554,htkh:107.9,grow:56,color:'#34d399'},{n:'KHA',pttb:1527,htkh:132.8,grow:28,color:'#6ee7b7'}];
+var maxH=Math.max.apply(null,kvs.map(function(k){return k.htkh;}));
+var maxP=Math.max.apply(null,kvs.map(function(k){return k.pttb;}));
+var hd=document.getElementById('H1'),pd=document.getElementById('P1');
+[...kvs].sort(function(a,b){return b.htkh-a.htkh;}).forEach(function(k,i){var c=k.htkh>=100?'#34d399':'#fbbf24';hd.innerHTML+='<div class="br"><span class="brk">'+(i+1)+'</span><div style="width:8px;height:8px;border-radius:2px;background:'+k.color+';flex-shrink:0"></div><span class="brn">'+k.n+'</span><div class="brw"><div class="brf" style="width:'+Math.round(k.htkh/maxH*100)+'%;background:linear-gradient(90deg,'+c+'55,'+c+')"></div></div><span class="brv" style="color:'+c+'">'+k.htkh+'%</span><span class="brs">'+k.pttb.toLocaleString()+'</span></div>';});
+[...kvs].sort(function(a,b){return b.pttb-a.pttb;}).forEach(function(k,i){var g=k.grow>=100?'#34d399':'#fbbf24';pd.innerHTML+='<div class="br"><span class="brk">'+(i+1)+'</span><div style="width:8px;height:8px;border-radius:2px;background:'+k.color+';flex-shrink:0"></div><span class="brn">'+k.n+'</span><div class="brw"><div class="brf" style="width:'+Math.round(k.pttb/maxP*100)+'%;background:linear-gradient(90deg,'+k.color+'55,'+k.color+')"></div></div><span class="brv">'+k.pttb.toLocaleString()+'</span><span class="brg" style="color:'+g+'">+'+k.grow+'%</span></div>';});
+function doImg(divId,filename,btnId){var btn=document.getElementById(btnId),t=document.getElementById('T0');html2canvas(document.getElementById(divId),{backgroundColor:'#0f1117',scale:2,useCORS:true,logging:false}).then(function(cv){cv.toBlob(function(blob){try{navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){if(btn){btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';btn.classList.add('ok');}t.textContent='🚀 Ready to sent!';t.classList.add('show');setTimeout(function(){if(btn){btn.innerHTML=IIMG;btn.classList.remove('ok');}t.classList.remove('show');},2500);}).catch(function(){dl(cv,filename,btn,t);});}catch(e){dl(cv,filename,btn,t);}});});}}
+function dl(cv,fn,btn,t){var a=document.createElement('a');a.download=fn;a.href=cv.toDataURL();a.click();t.textContent='🚀 Ready to sent!';t.classList.add('show');if(btn)btn.innerHTML=IIMG;setTimeout(function(){t.classList.remove('show');},2500);}
+</script>
+</body></html>
